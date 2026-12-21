@@ -77,6 +77,30 @@ const observer = new IntersectionObserver((entries) => {
 
 skills.forEach(skill => observer.observe(skill));
 
+// تفاعل بطاقات الخدمات (الالتفاف والتكبير عند الضغط على الهاتف أو لوحة المفاتيح)
+const serviceCards = document.querySelectorAll('.service-card');
+serviceCards.forEach(card => {
+    const toggleCard = () => {
+        const isAlreadyFlipped = card.classList.contains('is-flipped');
+        serviceCards.forEach(c => {
+            c.classList.remove('is-flipped');
+            c.setAttribute('aria-expanded', 'false');
+        });
+        if (!isAlreadyFlipped) {
+            card.classList.add('is-flipped');
+            card.setAttribute('aria-expanded', 'true');
+        }
+    };
+
+    card.addEventListener('click', toggleCard);
+    card.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            toggleCard();
+        }
+    });
+});
+
 // نموذج الاتصال: فتح تطبيق البريد برسالة منسقة
 const contactForm = document.getElementById('contactForm');
 const formStatus = document.getElementById('formStatus');

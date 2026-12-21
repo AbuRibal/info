@@ -391,37 +391,108 @@ img {
 }
 
 /* قسم الخدمات */
+.services-section {
+    padding: 55px 0;
+}
+
+.services-section .section-subtitle {
+    margin-bottom: 2rem;
+    font-size: 1.05rem;
+}
+
 .services-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-    gap: 30px;
-    margin-top: 40px;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 16px;
+    margin-top: 24px;
 }
 
 .service-card {
-    background-color: white;
+    perspective: 1000px;
+    height: 175px;
+    cursor: pointer;
+    position: relative;
+    z-index: 1;
+    outline: none;
+}
+
+.service-card:hover,
+.service-card:focus-visible,
+.service-card.is-flipped {
+    z-index: 10;
+}
+
+.service-card-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    transform-style: preserve-3d;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .service-card:hover .service-card-inner {
+        transform: rotateY(180deg) scale(1.08);
+    }
+}
+
+.service-card.is-flipped .service-card-inner,
+.service-card:focus-visible .service-card-inner {
+    transform: rotateY(180deg) scale(1.08);
+}
+
+.service-front,
+.service-back {
+    position: absolute;
+    inset: 0;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
     border-radius: var(--border-radius);
-    padding: 30px;
     box-shadow: var(--shadow);
-    transition: var(--transition);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 18px 14px;
     text-align: center;
 }
 
-.service-card:hover {
-    transform: translateY(-10px);
+.service-front {
+    background-color: white;
+    border: 1px solid rgba(44, 94, 26, 0.08);
+}
+
+.service-back {
+    background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+    color: white;
+    transform: rotateY(180deg);
     box-shadow: var(--shadow-hover);
 }
 
 .service-icon {
-    font-size: 2.5rem;
+    font-size: 2rem;
     color: var(--primary-color);
-    margin-bottom: 20px;
+    margin-bottom: 12px;
 }
 
-.service-card h3 {
-    font-size: 1.5rem;
-    margin-bottom: 15px;
+.service-front h3 {
+    font-size: 1.05rem;
+    margin-bottom: 0;
     color: var(--primary-color);
+    line-height: 1.4;
+}
+
+.service-back h4 {
+    font-size: 1rem;
+    margin-bottom: 8px;
+    color: var(--secondary-color);
+}
+
+.service-back p {
+    font-size: 0.84rem;
+    line-height: 1.5;
+    margin-bottom: 0;
+    color: rgba(255, 255, 255, 0.95);
 }
 
 /* قسم المشاريع */
@@ -779,6 +850,10 @@ img {
         max-width: 500px;
         margin: 0 auto;
     }
+
+    .services-grid {
+        grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+    }
 }
 
 @media (max-width: 768px) {
@@ -890,6 +965,10 @@ img {
     .services-grid,
     .projects-grid {
         grid-template-columns: 1fr;
+    }
+
+    .service-card {
+        height: 150px;
     }
     
     .footer-content {
