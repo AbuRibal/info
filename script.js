@@ -101,6 +101,76 @@ serviceCards.forEach(card => {
     });
 });
 
+// شريط المشاريع الأفقي مع نقاط التنقل
+const projectsCarousel = document.getElementById('projectsCarousel');
+const projectsDotsContainer = document.getElementById('projectsDots');
+
+if (projectsCarousel && projectsDotsContainer) {
+    const projectCards = Array.from(projectsCarousel.querySelectorAll('.project-card'));
+    const dots = [];
+
+    const setActiveDot = (activeIndex) => {
+        dots.forEach((dot, idx) => {
+            const isActive = idx === activeIndex;
+            dot.classList.toggle('active', isActive);
+            dot.setAttribute('aria-current', isActive ? 'true' : 'false');
+        });
+    };
+
+    const scrollToCard = (card) => {
+        const containerRect = projectsCarousel.getBoundingClientRect();
+        const cardRect = card.getBoundingClientRect();
+        const containerCenter = containerRect.left + containerRect.width / 2;
+        const cardCenter = cardRect.left + cardRect.width / 2;
+        const delta = cardCenter - containerCenter;
+        projectsCarousel.scrollBy({ left: delta, behavior: 'smooth' });
+    };
+
+    projectCards.forEach((card, index) => {
+        const dot = document.createElement('button');
+        dot.type = 'button';
+        dot.className = 'project-dot' + (index === 0 ? ' active' : '');
+        dot.setAttribute('aria-label', `عرض المشروع ${index + 1}`);
+        dot.setAttribute('aria-current', index === 0 ? 'true' : 'false');
+        dot.addEventListener('click', () => {
+            setActiveDot(index);
+            scrollToCard(card);
+        });
+        projectsDotsContainer.appendChild(dot);
+        dots.push(dot);
+    });
+
+    const updateActiveDotOnScroll = () => {
+        const containerRect = projectsCarousel.getBoundingClientRect();
+        const containerCenter = containerRect.left + containerRect.width / 2;
+        let closestIndex = 0;
+        let minDistance = Infinity;
+
+        projectCards.forEach((card, index) => {
+            const cardRect = card.getBoundingClientRect();
+            const cardCenter = cardRect.left + cardRect.width / 2;
+            const distance = Math.abs(cardCenter - containerCenter);
+            if (distance < minDistance) {
+                minDistance = distance;
+                closestIndex = index;
+            }
+        });
+
+        setActiveDot(closestIndex);
+    };
+
+    let scrollRafId = null;
+    projectsCarousel.addEventListener('scroll', () => {
+        if (scrollRafId !== null) return;
+        scrollRafId = requestAnimationFrame(() => {
+            updateActiveDotOnScroll();
+            scrollRafId = null;
+        });
+    }, { passive: true });
+
+    window.addEventListener('resize', updateActiveDotOnScroll);
+}
+
 // نموذج الاتصال: فتح تطبيق البريد برسالة منسقة
 const contactForm = document.getElementById('contactForm');
 const formStatus = document.getElementById('formStatus');
