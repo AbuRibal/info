@@ -599,8 +599,8 @@ img {
     color: var(--primary-color);
 }
 
-.projects-grid--pair {
-    grid-template-columns: repeat(2, minmax(280px, 460px));
+.projects-grid--trio {
+    grid-template-columns: repeat(3, minmax(260px, 1fr));
     justify-content: center;
 }
 
@@ -918,6 +918,10 @@ img {
     .service-card:focus-visible .service-card-inner {
         transform: rotateY(180deg) scale(1.04);
     }
+
+    .projects-grid--trio {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
 }
 
 @media (max-width: 768px) {
@@ -1013,7 +1017,7 @@ img {
         height: 45px;
     }
 
-    .projects-grid--pair {
+    .projects-grid--trio {
         grid-template-columns: 1fr;
     }
 }
