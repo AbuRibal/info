@@ -598,6 +598,15 @@ img {
     font-size: 0.95rem;
 }
 
+.project-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px;
+    margin-top: auto;
+    padding-top: 8px;
+}
+
 .project-link {
     display: inline-flex;
     align-items: center;
@@ -609,8 +618,21 @@ img {
     align-self: flex-start;
 }
 
+.project-links .project-link {
+    margin-top: 0;
+    padding-top: 0;
+}
+
 .project-link:hover {
     color: var(--primary-color);
+}
+
+.project-link--admin {
+    color: var(--primary-color);
+}
+
+.project-link--admin:hover {
+    color: var(--primary-dark);
 }
 
 .projects-dots {
