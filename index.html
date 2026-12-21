@@ -4,34 +4,40 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="google-site-verification" content="D7hXa_2DkPLe0Oyf7oeEblVMeoApub_CiQ7QT9tOCLc" />
-    <meta name="description" content="موقع أبو رئبال، استعرض مشاريعي وأعمالي في البرمجة وتطوير الويب.">
-    <meta name="keywords" content="Abu ribal, Abu ri'bal, أبو رئبال, أبو ريبال, مطور ويب, برمجة, تطوير مواقع, تصميم مواقع">
-    <meta name="author" content="Abu Ri'bal أبو رئبال">
+    <meta name="description" content="الموقع الرسمي لرفيق بولعراش (Rafik Boularache) — مطور ويب متكامل (Full-Stack) متخصص في Laravel وPHP وأنظمة التجارة الإلكترونية وMySQL.">
+    <meta name="keywords" content="Rafik Boularache, رفيق بولعراش, أبو رئبال, AbuRibal, Full-Stack Web Developer, Laravel, PHP, MySQL, Next.js, تطوير مواقع, أنظمة التجارة الإلكترونية">
+    <meta name="author" content="Rafik Boularache">
 
-    <!-- رابط Font Awesome -->
+    <!-- Open Graph -->
+    <meta property="og:title" content="Rafik Boularache | مطور ويب متكامل (Full-Stack)">
+    <meta property="og:description" content="الموقع الرسمي للمطور رفيق بولعراش — متخصص في Laravel وPHP وأنظمة التجارة الإلكترونية وMySQL.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://aburibal.github.io/info/">
+
+    <!-- Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 
-    <!-- رابط CSS -->
+    <!-- CSS -->
     <link rel="stylesheet" href="./style.css">
 
-    <title>أبو رئبال | تطوير مواقع ويب احترافية</title>
+    <title>Rafik Boularache | رفيق بولعراش — مطور ويب متكامل</title>
     <link rel="icon" href="./photo/logo.jpg" type="image/jpg">
 </head>
 <body>
-    
+
     <!-- الرأس -->
     <header>
         <nav class="navbar">
             <div class="nav-container">
                 <a href="#home" class="logo">
-                    <img src="./photo/logo.jpg" alt="شعار أبو رئبال">
-                    <span>أبو رئبال</span>
+                    <img src="./photo/logo.jpg" alt="شعار Rafik Boularache">
+                    <span>Rafik Boularache</span>
                 </a>
-                
+
                 <button class="menu-toggle" aria-label="فتح القائمة">
                     <i class="fas fa-bars"></i>
                 </button>
-                
+
                 <ul class="nav-menu">
                     <li><a href="#home" class="nav-link"><i class="fas fa-home"></i> الرئيسية</a></li>
                     <li><a href="#me" class="nav-link"><i class="fas fa-user"></i> من أنا</a></li>
@@ -41,19 +47,20 @@
                 </ul>
             </div>
         </nav>
-        
+
         <div class="hero" id="home">
             <div class="hero-content">
-                <h1 class="hero-title">👑 أبو رئبال</h1>
-                <p class="hero-subtitle">حيث تتحول الأفكار إلى هياكل رقمية</p>
-                <p class="hero-description">مطور ويب متخصص في إنشاء حلول تقنية مبتكرة تعزز تجربة المستخدم وتطور الويب</p>
+                <p class="hero-badge">الموقع الرسمي</p>
+                <h1 class="hero-title">Rafik Boularache</h1>
+                <p class="hero-subtitle">Full-Stack Web Developer | Laravel &amp; PHP Specialist</p>
+                <p class="hero-description">متخصص في تطوير تطبيقات الويب وأنظمة التجارة الإلكترونية وقواعد البيانات MySQL، وبناء حلول رقمية عملية عالية الأداء.</p>
                 <div class="hero-buttons">
                     <a href="#contact" class="btn btn-primary">تواصل معي</a>
-                    <a href="#projects" class="btn btn-secondary">مشاريعي</a>
+                    <a href="#projects" class="btn btn-secondary">استعرض مشاريعي</a>
                 </div>
             </div>
             <div class="scroll-down">
-                <a href="#me"><i class="fas fa-chevron-down"></i></a>
+                <a href="#me" aria-label="الانتقال إلى قسم من أنا"><i class="fas fa-chevron-down"></i></a>
             </div>
         </div>
     </header>
@@ -61,32 +68,36 @@
     <!-- قسم من أنا -->
     <section class="section" id="me">
         <div class="container">
-            <h2 class="section-title">من أنا ؟</h2>
+            <h2 class="section-title">من أنا</h2>
             <div class="about-content">
                 <div class="about-image">
-                    <img src="./photo/me.jpg" alt="أبو رئبال">
+                    <img src="./photo/me.jpg" alt="Rafik Boularache">
                     <div class="image-frame"></div>
                 </div>
                 <div class="about-text">
-                    <h3>أبو رئبال <span class="highlight">مطور ويب</span></h3>
-                    <p>أنا <span class="highlight">أبو رئبال</span>، مطور ويب شغوف بالبرمجة والتكنولوجيا. أسعى دائمًا لتقديم حلول مبتكرة تساعد في تطوير الويب وتعزيز تجربة المستخدم.</p>
-                    <p>أمتلك خبرة في تطوير واجهات المستخدم وتجربتها (UI/UX) وكذلك تطوير الواجهات الخلفية (Backend) باستخدام أحدث التقنيات وأساليب البرمجة.</p>
+                    <h3>رفيق بولعراش <span class="highlight">Full-Stack Web Developer</span></h3>
+                    <p>أنا <strong>Rafik Boularache</strong> (أبو رئبال)، مطور ويب متكامل من بني سليمان (ولاية المدية، الجزائر)، وطالب بجامعة يحيى فارس بالمدية (Université Yahia Fares de Médéa).</p>
+                    <p>متخصص في بناء وتطوير أنظمة التجارة الإلكترونية وتطبيقات الويب المتكاملة باستخدام <strong>Laravel</strong> و<strong>PHP</strong> و<strong>MySQL</strong>، إلى جانب تقنيات الواجهات الحديثة مثل <strong>Next.js</strong> و<strong>React</strong> و<strong>TypeScript</strong>.</p>
                     <div class="skills">
                         <div class="skill">
-                            <span>HTML5 & CSS3</span>
+                            <span>Laravel &amp; PHP</span>
                             <div class="skill-bar"><div class="skill-level" style="width: 95%"></div></div>
                         </div>
                         <div class="skill">
-                            <span>JavaScript</span>
+                            <span>E-commerce Systems</span>
+                            <div class="skill-bar"><div class="skill-level" style="width: 92%"></div></div>
+                        </div>
+                        <div class="skill">
+                            <span>MySQL &amp; Database Design</span>
                             <div class="skill-bar"><div class="skill-level" style="width: 90%"></div></div>
                         </div>
                         <div class="skill">
-                            <span>React</span>
+                            <span>JavaScript / React &amp; Next.js</span>
                             <div class="skill-bar"><div class="skill-level" style="width: 85%"></div></div>
                         </div>
                         <div class="skill">
-                            <span>UI/UX Design</span>
-                            <div class="skill-bar"><div class="skill-level" style="width: 80%"></div></div>
+                            <span>HTML5, CSS3 &amp; UI/UX</span>
+                            <div class="skill-bar"><div class="skill-level" style="width: 90%"></div></div>
                         </div>
                     </div>
                 </div>
@@ -98,104 +109,84 @@
     <section class="section bg-light" id="services">
         <div class="container">
             <h2 class="section-title">خدماتي</h2>
-            <p class="section-subtitle">أقدم مجموعة من الخدمات التقنية المتكاملة لتحقيق أهدافك الرقمية</p>
-            
+            <p class="section-subtitle">أقدم حلولًا تقنية متكاملة لتطوير المواقع والأنظمة الرقمية باحترافية</p>
+
             <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-shopping-cart"></i>
+                    </div>
+                    <h3>أنظمة التجارة الإلكترونية</h3>
+                    <p>بناء متاجر إلكترونية متكاملة مع إدارة المخزون والطلبات ولوحات التحكم وتجربة شراء سلسة.</p>
+                </div>
+
                 <div class="service-card">
                     <div class="service-icon">
                         <i class="fas fa-laptop-code"></i>
                     </div>
-                    <h3>تطوير الويب</h3>
-                    <p>تصميم وتطوير مواقع ويب احترافية متجاوبة مع جميع الأجهزة باستخدام أحدث التقنيات.</p>
+                    <h3>تطوير تطبيقات الويب</h3>
+                    <p>برمجة وتطوير مواقع وتطبيقات ويب متكاملة باستخدام Laravel وPHP وNext.js مع واجهات متجاوبة.</p>
                 </div>
-                
+
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-database"></i>
+                    </div>
+                    <h3>هندسة قواعد البيانات</h3>
+                    <p>تصميم وإدارة قواعد بيانات MySQL وPostgreSQL بكفاءة عالية لضمان الأمان وسرعة الاستعلامات.</p>
+                </div>
+
                 <div class="service-card">
                     <div class="service-icon">
                         <i class="fas fa-palette"></i>
                     </div>
                     <h3>تصميم الواجهات</h3>
-                    <p>تصميم واجهات مستخدم جذابة وسهلة الاستخدام تعزز تجربة المستخدم وتحقق أهدافك.</p>
+                    <p>تصميم واجهات مستخدم عصرية وسهلة الاستخدام تدعم اللغة العربية (RTL) وتعمل على جميع الشاشات.</p>
                 </div>
-                
-                <div class="service-card">
-                    <div class="service-icon">
-                        <i class="fas fa-mobile-alt"></i>
-                    </div>
-                    <h3>تطبيقات متجاوبة</h3>
-                    <p>تطوير تطبيقات ويب متكاملة تعمل بكفاءة على جميع أحجام الشاشات والأجهزة.</p>
-                </div>
-                
-                <div class="service-card">
-                    <div class="service-icon">
-                        <i class="fas fa-search"></i>
-                    </div>
-                    <h3>تحسين SEO</h3>
-                    <p>تحسين محركات البحث لزيادة ظهور موقعك وتحسين ترتيبه في نتائج البحث.</p>
-                </div>
-                
+
                 <div class="service-card">
                     <div class="service-icon">
                         <i class="fas fa-tachometer-alt"></i>
                     </div>
-                    <h3>تحسين الأداء</h3>
-                    <p>تحسين سرعة وأداء المواقع لضمان تجربة مستخدم سلسة وسريعة التحميل.</p>
+                    <h3>تحسين الأداء وSEO</h3>
+                    <p>تحسين سرعة تحميل المواقع وبنية الصفحات لرفع جودة التجربة وتصدر نتائج محركات البحث.</p>
                 </div>
-                
+
                 <div class="service-card">
                     <div class="service-icon">
                         <i class="fas fa-headset"></i>
                     </div>
-                    <h3>دعم فني</h3>
-                    <p>تقديم دعم فني متكامل وصيانة دورية لضمان استمرارية عمل موقعك بكفاءة.</p>
+                    <h3>الدعم الفني والصيانة</h3>
+                    <p>تقديم دعم فني مستمر وصيانة دورية وتحديثات أمنية لضمان استقرار عمل مشروعك.</p>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- قسم المشاريع (مثال) -->
+    <!-- قسم المشاريع -->
     <section class="section" id="projects">
         <div class="container">
             <h2 class="section-title">مشاريعي</h2>
-            <p class="section-subtitle">بعض أعمالي السابقة التي تعكس مهاراتي وخبرتي</p>
-            
-            <div class="projects-grid">
+            <p class="section-subtitle">أبرز أعمالي الحالية في تطوير أنظمة التجارة الإلكترونية والويب</p>
+
+            <div class="projects-grid projects-grid--single">
                 <div class="project-card">
                     <div class="project-image">
-                        <img src="./photo/services.jpg" alt="مشروع تطوير ويب">
+                        <img src="./photo/services.jpg" alt="مشروع متجر النخبة Ristore">
                     </div>
                     <div class="project-info">
-                        <h3>موقع مطعم</h3>
-                        <p>تطوير موقع لمطعم كامل بميزات عديدة وتصميم متجاوب.</p>
-                        <a href="https://aburibal.github.io/Restaurant1/" class="project-link">عرض المشروع <i class="fas fa-external-link-alt"></i></a>
-                    </div>
-                </div>
-                
-                <div class="project-card">
-                    <div class="project-image">
-                        <img src="./photo/services.jpg" alt="مشروع تصميم واجهات">
-                    </div>
-                    <div class="project-info">
-                        <h3>منصة تعليمية</h3>
-                        <p>تصميم وتطوير منصة تعليمية بواجهة مستخدم جذابة وسهلة الاستخدام.</p>
-                        <a href="#" class="project-link">عرض المشروع <i class="fas fa-external-link-alt"></i></a>
-                    </div>
-                </div>
-                
-                <div class="project-card">
-                    <div class="project-image">
-                        <img src="./photo/services.jpg" alt="مشروع تطبيق ويب">
-                    </div>
-                    <div class="project-info">
-                        <h3>تطبيق إدارة المهام</h3>
-                        <p>تطبيق ويب متكامل لإدارة المهام والمشاريع بميزات متقدمة.</p>
-                        <a href="#" class="project-link">عرض المشروع <i class="fas fa-external-link-alt"></i></a>
+                        <h3>متجر النخبة — Ristore</h3>
+                        <p>متجر إلكتروني متكامل بنظام الدفع عند الاستلام، مبني باستخدام Next.js 15 وReact 19 وTypeScript وPostgreSQL مع Prisma ORM، يتضمن لوحة تحكم للإدارة، سلة تسوق، وبحثًا فوريًا.</p>
+                        <a href="https://github.com/AbuRibal/ristore" target="_blank" rel="noopener noreferrer" class="project-link">
+                            عرض المشروع على GitHub <i class="fas fa-external-link-alt"></i>
+                        </a>
                     </div>
                 </div>
             </div>
-            
-            <div class="text-center">
-                <a href="https://github.com/AbuRibal" target="_blank" class="btn btn-primary">
-                    <i class="fab fa-github"></i> عرض جميع المشاريع على GitHub
+
+            <div class="text-center projects-cta">
+                <a href="https://github.com/AbuRibal" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+                    <i class="fab fa-github"></i> الحساب الرسمي على GitHub
                 </a>
             </div>
         </div>
@@ -205,8 +196,8 @@
     <section class="section bg-light" id="contact">
         <div class="container">
             <h2 class="section-title">تواصل معي</h2>
-            <p class="section-subtitle">لا تتردد في التواصل معي لمناقشة مشروعك أو أي استفسار</p>
-            
+            <p class="section-subtitle">يسعدني تواصلك لمناقشة مشروعك أو أي استفسار مهني</p>
+
             <div class="contact-content">
                 <div class="contact-info">
                     <div class="contact-item">
@@ -215,64 +206,62 @@
                         </div>
                         <div class="contact-details">
                             <h3>البريد الإلكتروني</h3>
-                            <p>****@gmial.com</p>
+                            <p><a href="mailto:rafikboularache1@gmail.com">rafikboularache1@gmail.com</a></p>
                         </div>
                     </div>
-                    
+
                     <div class="contact-item">
                         <div class="contact-icon">
                             <i class="fas fa-phone"></i>
                         </div>
                         <div class="contact-details">
                             <h3>الهاتف</h3>
-                            <p>************</p>
+                            <p><a href="tel:+213562456799" dir="ltr">0562 45 67 99</a></p>
                         </div>
                     </div>
-                    
+
                     <div class="contact-item">
                         <div class="contact-icon">
                             <i class="fas fa-map-marker-alt"></i>
                         </div>
                         <div class="contact-details">
                             <h3>الموقع</h3>
-                            <p>الجزائر</p>
+                            <p>بني سليمان، المدية — الجزائر</p>
                         </div>
                     </div>
-                    
+
                     <div class="social-links">
-                        <a href="https://www.facebook.com/profile.php?id=61585501077607" target="_blank" class="social-link">
-                            <i class="fab fa-facebook-f"></i>
-                        </a>
-                        <a href="" target="_blank" class="social-link">
-                            <i class="fab fa-twitter"></i>
-                        </a>
-                        <a href="" target="_blank" class="social-link">
+                        <a href="https://www.linkedin.com/qr/AQBFR2GO7o2gEgUBZe-tdg6C5GqnuQe3edOvNy2s-L0tiYG1oTGRHP5RSIASeER_gzbWEDKtyelOgAF1uTA9ePO_1M1qvHalEhE?trkCode=inapp" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="LinkedIn">
                             <i class="fab fa-linkedin-in"></i>
                         </a>
-                        <a href="https://github.com/aburibal" target="_blank" class="social-link">
+                        <a href="https://github.com/AbuRibal" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="GitHub">
                             <i class="fab fa-github"></i>
                         </a>
-                        <a href="" target="_blank" class="social-link">
+                        <a href="https://www.facebook.com/profile.php?id=61585501077607" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Facebook">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="https://wa.me/213562456799" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="WhatsApp">
                             <i class="fab fa-whatsapp"></i>
                         </a>
                     </div>
                 </div>
-                
+
                 <div class="contact-form">
                     <form id="contactForm">
                         <div class="form-group">
-                            <input type="text" placeholder="اسمك الكريم" required>
+                            <input type="text" id="contactName" placeholder="الاسم الكامل" required>
                         </div>
                         <div class="form-group">
-                            <input type="email" placeholder="البريد الإلكتروني" required>
+                            <input type="email" id="contactEmail" placeholder="البريد الإلكتروني" required>
                         </div>
                         <div class="form-group">
-                            <input type="text" placeholder="الموضوع" required>
+                            <input type="text" id="contactSubject" placeholder="الموضوع" required>
                         </div>
                         <div class="form-group">
-                            <textarea rows="5" placeholder="رسالتك..." required></textarea>
+                            <textarea id="contactMessage" rows="5" placeholder="رسالتك..." required></textarea>
                         </div>
-                        <button type="submit" class="btn btn-primary btn-block">إرسال الرسالة</button>
+                        <button type="submit" class="btn btn-primary btn-block">إرسال عبر البريد الإلكتروني</button>
+                        <p id="formStatus" class="form-status" aria-live="polite"></p>
                     </form>
                 </div>
             </div>
@@ -284,11 +273,11 @@
         <div class="container">
             <div class="footer-content">
                 <div class="footer-logo">
-                    <img src="./photo/logo.jpg" alt="شعار أبو رئبال">
-                    <h3>أبو رئبال</h3>
-                    <p>مطور ويب محترف</p>
+                    <img src="./photo/logo.jpg" alt="شعار Rafik Boularache">
+                    <h3>Rafik Boularache</h3>
+                    <p>Full-Stack Web Developer | Laravel &amp; PHP Specialist</p>
                 </div>
-                
+
                 <div class="footer-links">
                     <h4>روابط سريعة</h4>
                     <ul>
@@ -299,45 +288,40 @@
                         <li><a href="#contact">تواصل معي</a></li>
                     </ul>
                 </div>
-                
+
                 <div class="footer-services">
-                    <h4>خدماتي</h4>
+                    <h4>التخصصات</h4>
                     <ul>
-                        <li><a href="#">تطوير الويب</a></li>
-                        <li><a href="#">تصميم الواجهات</a></li>
-                        <li><a href="#">تطبيقات متجاوبة</a></li>
-                        <li><a href="#">تحسين SEO</a></li>
+                        <li><a href="#services">أنظمة التجارة الإلكترونية</a></li>
+                        <li><a href="#services">تطوير تطبيقات Laravel &amp; PHP</a></li>
+                        <li><a href="#services">قواعد البيانات MySQL</a></li>
+                        <li><a href="#services">واجهات React &amp; Next.js</a></li>
                     </ul>
                 </div>
-                
-                <div class="footer-newsletter">
-                    <h4>النشرة البريدية</h4>
-                    <p>اشترك لتصلك آخر تحديثاتي ومشاريعي الجديدة</p>
-                    <form class="newsletter-form">
-                        <input type="email" placeholder="بريدك الإلكتروني" required>
-                        <button type="submit"><i class="fas fa-paper-plane"></i></button>
-                    </form>
+
+                <div class="footer-contact">
+                    <h4>معلومات التواصل</h4>
+                    <ul>
+                        <li><i class="fas fa-envelope"></i> <a href="mailto:rafikboularache1@gmail.com">rafikboularache1@gmail.com</a></li>
+                        <li><i class="fas fa-phone"></i> <a href="tel:+213562456799" dir="ltr">0562 45 67 99</a></li>
+                        <li><i class="fas fa-map-marker-alt"></i> <span>بني سليمان، المدية — الجزائر</span></li>
+                    </ul>
                 </div>
             </div>
-            
+
             <div class="footer-bottom">
-                <p>© <span id="currentYear"></span> أبو رئبال. جميع الحقوق محفوظة.</p>
-                <p>تم التطوير بواسطة <span class="highlight">أبو رئبال</span></p>
+                <p>© <span id="currentYear"></span> Rafik Boularache. جميع الحقوق محفوظة.</p>
+                <p>الموقع الرسمي — <span class="highlight">Rafik Boularache</span></p>
             </div>
         </div>
     </footer>
 
     <!-- زر العودة للأعلى -->
-    <a href="#home" class="back-to-top">
+    <a href="#home" class="back-to-top" aria-label="العودة للأعلى">
         <i class="fas fa-chevron-up"></i>
     </a>
 
-    <!-- رابط JavaScript -->
+    <!-- JavaScript -->
     <script src="./script.js"></script>
 </body>
 </html>
-
-
-
-
-

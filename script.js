@@ -2,36 +2,33 @@
 const menuToggle = document.querySelector('.menu-toggle');
 const navMenu = document.querySelector('.nav-menu');
 
-menuToggle.addEventListener('click', () => {
-    navMenu.classList.toggle('active');
-    menuToggle.querySelector('i').classList.toggle('fa-bars');
-    menuToggle.querySelector('i').classList.toggle('fa-times');
-});
-
-// إغلاق القائمة عند النقر على رابط
-document.querySelectorAll('.nav-link').forEach(link => {
-    link.addEventListener('click', () => {
-        navMenu.classList.remove('active');
-        menuToggle.querySelector('i').classList.add('fa-bars');
-        menuToggle.querySelector('i').classList.remove('fa-times');
+if (menuToggle && navMenu) {
+    menuToggle.addEventListener('click', () => {
+        navMenu.classList.toggle('active');
+        menuToggle.querySelector('i').classList.toggle('fa-bars');
+        menuToggle.querySelector('i').classList.toggle('fa-times');
     });
-});
 
-// تغيير النافبار عند التمرير
+    // إغلاق القائمة عند النقر على رابط
+    document.querySelectorAll('.nav-link').forEach(link => {
+        link.addEventListener('click', () => {
+            navMenu.classList.remove('active');
+            menuToggle.querySelector('i').classList.add('fa-bars');
+            menuToggle.querySelector('i').classList.remove('fa-times');
+        });
+    });
+}
+
+// تغيير النافبار عند التمرير وإظهار زر العودة للأعلى
 const navbar = document.querySelector('.navbar');
+const backToTop = document.querySelector('.back-to-top');
 window.addEventListener('scroll', () => {
-    if (window.scrollY > 100) {
-        navbar.classList.add('scrolled');
-    } else {
-        navbar.classList.remove('scrolled');
+    if (navbar) {
+        navbar.classList.toggle('scrolled', window.scrollY > 100);
     }
-    
-    // زر العودة للأعلى
-    const backToTop = document.querySelector('.back-to-top');
-    if (window.scrollY > 300) {
-        backToTop.classList.add('visible');
-    } else {
-        backToTop.classList.remove('visible');
+
+    if (backToTop) {
+        backToTop.classList.toggle('visible', window.scrollY > 300);
     }
 });
 
@@ -39,22 +36,28 @@ window.addEventListener('scroll', () => {
 const sections = document.querySelectorAll('section[id]');
 window.addEventListener('scroll', () => {
     const scrollY = window.pageYOffset;
-    
+
     sections.forEach(section => {
         const sectionHeight = section.offsetHeight;
         const sectionTop = section.offsetTop - 100;
         const sectionId = section.getAttribute('id');
-        
-        if (scrollY > sectionTop && scrollY <= sectionTop + sectionHeight) {
-            document.querySelector(`.nav-link[href*="${sectionId}"]`).classList.add('active');
-        } else {
-            document.querySelector(`.nav-link[href*="${sectionId}"]`).classList.remove('active');
+        const navLink = document.querySelector(`.nav-link[href*="${sectionId}"]`);
+
+        if (navLink) {
+            if (scrollY > sectionTop && scrollY <= sectionTop + sectionHeight) {
+                navLink.classList.add('active');
+            } else {
+                navLink.classList.remove('active');
+            }
         }
     });
 });
 
 // إضافة السنة الحالية في الفوتر
-document.getElementById('currentYear').textContent = new Date().getFullYear();
+const yearEl = document.getElementById('currentYear');
+if (yearEl) {
+    yearEl.textContent = new Date().getFullYear();
+}
 
 // تحريك أشرطة المهارات عند الظهور
 const skills = document.querySelectorAll('.skill-level');
@@ -67,33 +70,33 @@ const observer = new IntersectionObserver((entries) => {
             setTimeout(() => {
                 skillLevel.style.width = width;
             }, 300);
+            observer.unobserve(skillLevel);
         }
     });
 }, { threshold: 0.5 });
 
 skills.forEach(skill => observer.observe(skill));
 
-// نموذج الاتصال
+// نموذج الاتصال: فتح تطبيق البريد برسالة منسقة
 const contactForm = document.getElementById('contactForm');
+const formStatus = document.getElementById('formStatus');
 if (contactForm) {
     contactForm.addEventListener('submit', (e) => {
         e.preventDefault();
-        
-        // هنا يمكنك إضافة كود إرسال النموذج إلى الخادم
-        alert('شكراً على رسالتك! سأتواصل معك قريباً.');
-        contactForm.reset();
-    });
-}
 
-// نموذج النشرة البريدية
-const newsletterForm = document.querySelector('.newsletter-form');
-if (newsletterForm) {
-    newsletterForm.addEventListener('submit', (e) => {
-        e.preventDefault();
-        const emailInput = newsletterForm.querySelector('input[type="email"]');
-        
-        // هنا يمكنك إضافة كود الإشتراك في النشرة البريدية
-        alert(`شكراً على اشتراكك في النشرة البريدية! تم إرسال تأكيد إلى ${emailInput.value}`);
-        emailInput.value = '';
+        const name = document.getElementById('contactName').value.trim();
+        const email = document.getElementById('contactEmail').value.trim();
+        const subject = document.getElementById('contactSubject').value.trim();
+        const message = document.getElementById('contactMessage').value.trim();
+
+        const mailBody = `الاسم: ${name}\nالبريد الإلكتروني: ${email}\n\n${message}`;
+        const mailtoUrl = `mailto:rafikboularache1@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(mailBody)}`;
+
+        window.location.href = mailtoUrl;
+
+        if (formStatus) {
+            formStatus.textContent = 'تم تجهيز الرسالة في تطبيق البريد الخاص بك لإرسالها إلى rafikboularache1@gmail.com.';
+        }
+        contactForm.reset();
     });
 }

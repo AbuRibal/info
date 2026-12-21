@@ -238,7 +238,7 @@ img {
 
 /* الهيرو */
 .hero {
-    height: 100vh;
+    min-height: 100vh;
     background: linear-gradient(rgba(18, 61, 11, 0.85), rgba(18, 61, 11, 0.7)), url('./photo/home.jpg') center center/cover no-repeat;
     display: flex;
     flex-direction: column;
@@ -246,14 +246,37 @@ img {
     align-items: center;
     text-align: center;
     color: white;
-    padding-top: 80px;
+    padding: 110px 0 80px;
     position: relative;
+}
+
+.hero .btn-secondary {
+    color: #fff;
+    border-color: rgba(255, 255, 255, 0.85);
+}
+
+.hero .btn-secondary:hover {
+    background-color: #fff;
+    color: var(--primary-color);
 }
 
 .hero-content {
     max-width: 800px;
     padding: 0 20px;
     z-index: 2;
+}
+
+.hero-badge {
+    display: inline-block;
+    padding: 6px 18px;
+    margin-bottom: 1rem;
+    border-radius: 50px;
+    background-color: rgba(255, 215, 0, 0.15);
+    border: 1px solid rgba(255, 215, 0, 0.5);
+    color: var(--secondary-color);
+    font-size: 0.95rem;
+    font-weight: 600;
+    letter-spacing: 0.5px;
 }
 
 .hero-title {
@@ -461,7 +484,14 @@ img {
     color: var(--primary-color);
 }
 
-/* قسم التواصل */
+.projects-grid--single {
+    grid-template-columns: minmax(300px, 520px);
+    justify-content: center;
+}
+
+.projects-cta {
+    margin-top: 2.5rem;
+}
 .contact-content {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -517,6 +547,24 @@ img {
     transform: translateY(-5px);
 }
 
+.contact-details a {
+    color: var(--text-light);
+    font-weight: 500;
+}
+
+.contact-details a:hover {
+    color: var(--primary-color);
+}
+
+.form-status {
+    margin-top: 12px;
+    margin-bottom: 0;
+    font-size: 0.95rem;
+    color: var(--primary-color);
+    font-weight: 600;
+    text-align: center;
+}
+
 .contact-form .form-group {
     margin-bottom: 20px;
 }
@@ -569,7 +617,7 @@ img {
 
 .footer-links h4,
 .footer-services h4,
-.footer-newsletter h4 {
+.footer-contact h4 {
     font-size: 1.3rem;
     margin-bottom: 20px;
     color: var(--secondary-color);
@@ -579,7 +627,7 @@ img {
 
 .footer-links h4::after,
 .footer-services h4::after,
-.footer-newsletter h4::after {
+.footer-contact h4::after {
     content: '';
     position: absolute;
     bottom: 0;
@@ -590,14 +638,33 @@ img {
 }
 
 .footer-links ul li,
-.footer-services ul li {
+.footer-services ul li,
+.footer-contact ul li {
     margin-bottom: 10px;
 }
 
+.footer-contact ul li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #ccc;
+}
+
+.footer-contact ul li i {
+    color: var(--secondary-color);
+}
+
 .footer-links a,
-.footer-services a {
+.footer-services a,
+.footer-contact a {
     color: #ccc;
     transition: var(--transition);
+}
+
+.footer-links a:hover,
+.footer-services a:hover,
+.footer-contact a:hover {
+    color: var(--secondary-color);
 }
 
 .footer-links a:hover,
@@ -636,6 +703,7 @@ img {
 .footer-bottom {
     text-align: center;
     padding-top: 30px;
+    padding-left: 65px;
     border-top: 1px solid #333;
     display: flex;
     justify-content: space-between;
@@ -684,7 +752,20 @@ img {
         font-size: 2.2rem;
     }
     
-    .hero-title {
+    .hero-badge {
+    display: inline-block;
+    padding: 6px 18px;
+    margin-bottom: 1rem;
+    border-radius: 50px;
+    background-color: rgba(255, 215, 0, 0.15);
+    border: 1px solid rgba(255, 215, 0, 0.5);
+    color: var(--secondary-color);
+    font-size: 0.95rem;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+.hero-title {
         font-size: 3rem;
     }
     
@@ -709,7 +790,20 @@ img {
         font-size: 2rem;
     }
     
-    .hero-title {
+    .hero-badge {
+    display: inline-block;
+    padding: 6px 18px;
+    margin-bottom: 1rem;
+    border-radius: 50px;
+    background-color: rgba(255, 215, 0, 0.15);
+    border: 1px solid rgba(255, 215, 0, 0.5);
+    color: var(--secondary-color);
+    font-size: 0.95rem;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+.hero-title {
         font-size: 2.5rem;
     }
     
@@ -762,7 +856,20 @@ img {
         font-size: 1.8rem;
     }
     
-    .hero-title {
+    .hero-badge {
+    display: inline-block;
+    padding: 6px 18px;
+    margin-bottom: 1rem;
+    border-radius: 50px;
+    background-color: rgba(255, 215, 0, 0.15);
+    border: 1px solid rgba(255, 215, 0, 0.5);
+    color: var(--secondary-color);
+    font-size: 0.95rem;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+.hero-title {
         font-size: 2rem;
     }
     
