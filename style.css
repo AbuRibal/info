@@ -29,6 +29,7 @@
 html {
     scroll-behavior: smooth;
     font-size: 16px;
+    overflow-x: hidden;
 }
 
 body {
@@ -38,6 +39,7 @@ body {
     background-color: var(--bg-color);
     direction: rtl;
     overflow-x: hidden;
+    max-width: 100%;
 }
 
 h1, h2, h3, h4, h5, h6 {
@@ -239,6 +241,7 @@ img {
 /* الهيرو */
 .hero {
     min-height: 100vh;
+    min-height: 100svh;
     background: linear-gradient(rgba(18, 61, 11, 0.85), rgba(18, 61, 11, 0.7)), url('./photo/home.jpg') center center/cover no-repeat;
     display: flex;
     flex-direction: column;
@@ -246,7 +249,7 @@ img {
     align-items: center;
     text-align: center;
     color: white;
-    padding: 110px 0 80px;
+    padding: 96px 0 64px;
     position: relative;
 }
 
@@ -842,21 +845,8 @@ img {
     .section-title {
         font-size: 2.2rem;
     }
-    
-    .hero-badge {
-    display: inline-block;
-    padding: 6px 18px;
-    margin-bottom: 1rem;
-    border-radius: 50px;
-    background-color: rgba(255, 215, 0, 0.15);
-    border: 1px solid rgba(255, 215, 0, 0.5);
-    color: var(--secondary-color);
-    font-size: 0.95rem;
-    font-weight: 600;
-    letter-spacing: 0.5px;
-}
 
-.hero-title {
+    .hero-title {
         font-size: 3rem;
     }
     
@@ -906,37 +896,66 @@ img {
 
 @media (max-width: 768px) {
     .section {
-        padding: 60px 0;
+        padding: 48px 0;
     }
-    
-    .section-title {
-        font-size: 2rem;
-    }
-    
-    .hero-badge {
-    display: inline-block;
-    padding: 6px 18px;
-    margin-bottom: 1rem;
-    border-radius: 50px;
-    background-color: rgba(255, 215, 0, 0.15);
-    border: 1px solid rgba(255, 215, 0, 0.5);
-    color: var(--secondary-color);
-    font-size: 0.95rem;
-    font-weight: 600;
-    letter-spacing: 0.5px;
-}
 
-.hero-title {
-        font-size: 2.5rem;
+    .nav-container {
+        padding: 10px 16px;
     }
-    
+
+    .logo {
+        font-size: 1.15rem;
+        gap: 8px;
+    }
+
+    .logo img {
+        width: 40px;
+        height: 40px;
+    }
+
+    .hero {
+        min-height: 100svh;
+        padding: 76px 0 48px;
+    }
+
+    .hero-badge {
+        font-size: 0.85rem;
+        padding: 4px 14px;
+        margin-bottom: 0.65rem;
+    }
+
+    .section-title {
+        font-size: 1.9rem;
+    }
+
+    .hero-title {
+        font-size: 2.2rem;
+        margin-bottom: 0.6rem;
+    }
+
     .hero-subtitle {
-        font-size: 1.5rem;
+        font-size: 1.2rem;
+        margin-bottom: 0.85rem;
     }
-    
+
+    .hero-description {
+        font-size: 1rem;
+        margin-bottom: 1.5rem;
+    }
+
+    .scroll-down {
+        bottom: 16px;
+    }
+
+    .image-frame {
+        top: -10px;
+        right: -10px;
+        border-width: 3px;
+    }
+
     .nav-menu {
         position: fixed;
-        top: 80px;
+        top: 62px;
         right: -100%;
         flex-direction: column;
         background-color: white;
@@ -975,39 +994,42 @@ img {
 }
 
 @media (max-width: 576px) {
-    .section-title {
-        font-size: 1.8rem;
+    .section {
+        padding: 40px 0;
     }
-    
-    .hero-badge {
-    display: inline-block;
-    padding: 6px 18px;
-    margin-bottom: 1rem;
-    border-radius: 50px;
-    background-color: rgba(255, 215, 0, 0.15);
-    border: 1px solid rgba(255, 215, 0, 0.5);
-    color: var(--secondary-color);
-    font-size: 0.95rem;
-    font-weight: 600;
-    letter-spacing: 0.5px;
-}
 
-.hero-title {
-        font-size: 2rem;
+    .section-title {
+        font-size: 1.7rem;
     }
-    
+
+    .hero {
+        padding: 72px 0 44px;
+    }
+
+    .hero-title {
+        font-size: 1.85rem;
+    }
+
     .hero-subtitle {
-        font-size: 1.3rem;
+        font-size: 1.05rem;
     }
-    
+
+    .hero-description {
+        font-size: 0.94rem;
+        margin-bottom: 1.25rem;
+    }
+
     .hero-buttons {
         flex-direction: column;
         align-items: center;
+        gap: 10px;
     }
-    
+
     .btn {
         width: 100%;
-        max-width: 250px;
+        max-width: 220px;
+        padding: 10px 20px;
+        font-size: 0.95rem;
     }
     
     .projects-grid {
