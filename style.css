@@ -541,6 +541,8 @@ img {
     overflow: hidden;
     box-shadow: var(--shadow);
     transition: var(--transition);
+    display: flex;
+    flex-direction: column;
 }
 
 .project-card:hover {
@@ -566,6 +568,9 @@ img {
 
 .project-info {
     padding: 18px 20px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
 }
 
 .project-info h3 {
@@ -585,15 +590,17 @@ img {
     gap: 8px;
     color: var(--accent-color);
     font-weight: 600;
-    margin-top: 6px;
+    margin-top: auto;
+    padding-top: 8px;
+    align-self: flex-start;
 }
 
 .project-link:hover {
     color: var(--primary-color);
 }
 
-.projects-grid--single {
-    grid-template-columns: minmax(300px, 480px);
+.projects-grid--pair {
+    grid-template-columns: repeat(2, minmax(280px, 460px));
     justify-content: center;
 }
 
@@ -1004,6 +1011,10 @@ img {
         bottom: 20px;
         width: 45px;
         height: 45px;
+    }
+
+    .projects-grid--pair {
+        grid-template-columns: 1fr;
     }
 }
 
