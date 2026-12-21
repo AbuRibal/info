@@ -599,8 +599,8 @@ img {
     color: var(--primary-color);
 }
 
-.projects-grid--trio {
-    grid-template-columns: repeat(3, minmax(260px, 1fr));
+.projects-grid--quad {
+    grid-template-columns: repeat(2, minmax(280px, 460px));
     justify-content: center;
 }
 
@@ -919,7 +919,7 @@ img {
         transform: rotateY(180deg) scale(1.04);
     }
 
-    .projects-grid--trio {
+    .projects-grid--quad {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 }
@@ -1017,7 +1017,7 @@ img {
         height: 45px;
     }
 
-    .projects-grid--trio {
+    .projects-grid--quad {
         grid-template-columns: 1fr;
     }
 }
