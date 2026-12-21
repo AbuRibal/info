@@ -482,6 +482,26 @@ img {
     line-height: 1.4;
 }
 
+.flip-hint {
+    margin-top: 12px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--primary-color);
+    background-color: rgba(44, 94, 26, 0.08);
+    border: 1px solid rgba(44, 94, 26, 0.18);
+    padding: 4px 12px;
+    border-radius: 50px;
+    transition: var(--transition);
+}
+
+.service-card:hover .flip-hint {
+    background-color: var(--primary-color);
+    color: white;
+}
+
 .service-back h4 {
     font-size: 1rem;
     margin-bottom: 8px;
@@ -852,7 +872,35 @@ img {
     }
 
     .services-grid {
-        grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+        display: flex;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        -webkit-overflow-scrolling: touch;
+        gap: 14px;
+        padding: 16px 8px 20px;
+        scrollbar-width: thin;
+        scrollbar-color: var(--primary-light) transparent;
+    }
+
+    .services-grid::-webkit-scrollbar {
+        height: 6px;
+    }
+
+    .services-grid::-webkit-scrollbar-thumb {
+        background-color: rgba(44, 94, 26, 0.35);
+        border-radius: 10px;
+    }
+
+    .service-card {
+        flex: 0 0 220px;
+        scroll-snap-align: center;
+        height: 185px;
+    }
+
+    .service-card.is-flipped .service-card-inner,
+    .service-card:focus-visible .service-card-inner {
+        transform: rotateY(180deg) scale(1.04);
     }
 }
 
@@ -962,13 +1010,14 @@ img {
         max-width: 250px;
     }
     
-    .services-grid,
     .projects-grid {
         grid-template-columns: 1fr;
     }
 
     .service-card {
-        height: 150px;
+        flex: 0 0 74%;
+        max-width: 240px;
+        height: 175px;
     }
     
     .footer-content {
