@@ -16,15 +16,20 @@ async function loadMessages() {
         return;
     }
 
-    const data = await res.json().catch(() => ({}));
-    if (!res.ok || !data.ok) {
-        messagesList.textContent = data.error || 'تعذر تحميل الرسائل.';
-        return;
-    }
-
     loginCard.classList.add('hidden');
     messagesSection.classList.remove('hidden');
     logoutBtn.classList.remove('hidden');
+
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok || !data.ok) {
+        messagesCount.textContent = '0 رسالة';
+        messagesList.textContent = '';
+        const errCard = document.createElement('div');
+        errCard.className = 'card error-text';
+        errCard.textContent = data.error || 'تعذر تحميل الرسائل.';
+        messagesList.appendChild(errCard);
+        return;
+    }
 
     renderMessages(data.messages || []);
 }
@@ -112,23 +117,37 @@ function renderMessages(messages) {
 loginForm.addEventListener('submit', async (e) => {
     e.preventDefault();
     loginError.textContent = '';
-
-    const password = document.getElementById('adminPassword').value;
-    const res = await fetch('/api/admin/login', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        credentials: 'same-origin',
-        body: JSON.stringify({ password })
-    });
-
-    const data = await res.json().catch(() => ({}));
-    if (!res.ok || !data.ok) {
-        loginError.textContent = data.error || 'فشل تسجيل الدخول.';
-        return;
+    const submitBtn = document.getElementById('loginSubmitBtn');
+    if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'جاري الدخول...';
     }
 
-    loginForm.reset();
-    loadMessages();
+    try {
+        const password = document.getElementById('adminPassword').value;
+        const res = await fetch('/api/admin/login', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            credentials: 'same-origin',
+            body: JSON.stringify({ password })
+        });
+
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || !data.ok) {
+            loginError.textContent = data.error || 'فشل تسجيل الدخول.';
+            return;
+        }
+
+        loginForm.reset();
+        await loadMessages();
+    } catch {
+        loginError.textContent = 'حدث خطأ في الاتصال بالخادم.';
+    } finally {
+        if (submitBtn) {
+            submitBtn.disabled = false;
+            submitBtn.textContent = 'دخول';
+        }
+    }
 });
 
 logoutBtn.addEventListener('click', async () => {
