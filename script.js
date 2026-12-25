@@ -171,26 +171,62 @@ if (projectsCarousel && projectsDotsContainer) {
     window.addEventListener('resize', updateActiveDotOnScroll);
 }
 
-// نموذج الاتصال: فتح تطبيق البريد برسالة منسقة
+// نموذج الاتصال: إرسال آمن إلى الخادم (Vercel API + Neon Postgres)
 const contactForm = document.getElementById('contactForm');
 const formStatus = document.getElementById('formStatus');
+const contactSubmitBtn = document.getElementById('contactSubmitBtn');
+
 if (contactForm) {
-    contactForm.addEventListener('submit', (e) => {
+    contactForm.addEventListener('submit', async (e) => {
         e.preventDefault();
 
         const name = document.getElementById('contactName').value.trim();
         const email = document.getElementById('contactEmail').value.trim();
         const subject = document.getElementById('contactSubject').value.trim();
         const message = document.getElementById('contactMessage').value.trim();
+        const website = document.getElementById('contactWebsite')?.value || '';
 
-        const mailBody = `الاسم: ${name}\nالبريد الإلكتروني: ${email}\n\n${message}`;
-        const mailtoUrl = `mailto:rafikboularache1@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(mailBody)}`;
-
-        window.location.href = mailtoUrl;
-
-        if (formStatus) {
-            formStatus.textContent = 'تم تجهيز الرسالة في تطبيق البريد الخاص بك لإرسالها إلى rafikboularache1@gmail.com.';
+        if (contactSubmitBtn) {
+            contactSubmitBtn.disabled = true;
+            contactSubmitBtn.textContent = 'جاري الإرسال...';
         }
-        contactForm.reset();
+        if (formStatus) {
+            formStatus.textContent = '';
+            formStatus.style.color = '';
+        }
+
+        try {
+            const response = await fetch('/api/contact', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ name, email, subject, message, website })
+            });
+
+            const data = await response.json().catch(() => ({}));
+
+            if (!response.ok || !data.ok) {
+                if (formStatus) {
+                    formStatus.textContent = data.error || 'تعذر إرسال الرسالة. يرجى المحاولة لاحقاً.';
+                    formStatus.style.color = '#dc2626';
+                }
+                return;
+            }
+
+            if (formStatus) {
+                formStatus.textContent = data.message || 'تم إرسال رسالتك بنجاح.';
+                formStatus.style.color = '#16a34a';
+            }
+            contactForm.reset();
+        } catch {
+            if (formStatus) {
+                formStatus.textContent = 'حدث خطأ في الاتصال بالخادم. يرجى المحاولة لاحقاً.';
+                formStatus.style.color = '#dc2626';
+            }
+        } finally {
+            if (contactSubmitBtn) {
+                contactSubmitBtn.disabled = false;
+                contactSubmitBtn.textContent = 'إرسال الرسالة';
+            }
+        }
     });
 }

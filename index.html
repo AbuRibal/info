@@ -349,19 +349,22 @@
 
                 <div class="contact-form">
                     <form id="contactForm">
-                        <div class="form-group">
-                            <input type="text" id="contactName" placeholder="الاسم الكامل" required>
+                        <div class="form-group" style="position:absolute;left:-9999px;opacity:0;pointer-events:none;" aria-hidden="true">
+                            <input type="text" id="contactWebsite" name="website" tabindex="-1" autocomplete="off">
                         </div>
                         <div class="form-group">
-                            <input type="email" id="contactEmail" placeholder="البريد الإلكتروني" required>
+                            <input type="text" id="contactName" placeholder="الاسم الكامل" maxlength="120" required>
                         </div>
                         <div class="form-group">
-                            <input type="text" id="contactSubject" placeholder="الموضوع" required>
+                            <input type="email" id="contactEmail" placeholder="البريد الإلكتروني" maxlength="180" required>
                         </div>
                         <div class="form-group">
-                            <textarea id="contactMessage" rows="3" placeholder="رسالتك..." required></textarea>
+                            <input type="text" id="contactSubject" placeholder="الموضوع" maxlength="200" required>
                         </div>
-                        <button type="submit" class="btn btn-primary btn-block">إرسال عبر البريد الإلكتروني</button>
+                        <div class="form-group">
+                            <textarea id="contactMessage" rows="3" placeholder="رسالتك..." maxlength="3000" required></textarea>
+                        </div>
+                        <button type="submit" id="contactSubmitBtn" class="btn btn-primary btn-block">إرسال الرسالة</button>
                         <p id="formStatus" class="form-status" aria-live="polite"></p>
                     </form>
                 </div>
